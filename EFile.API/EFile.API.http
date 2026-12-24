@@ -1,0 +1,6 @@
+@EFile.API_HostAddress = http://localhost:5093
+
+GET {{EFile.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
