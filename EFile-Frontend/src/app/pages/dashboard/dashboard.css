@@ -1,0 +1,159 @@
+* {
+  box-sizing: border-box;
+}
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+}
+
+/* Sidebar */
+
+.sidebar {
+  width: 250px;
+  background: #172554;
+  color: white;
+  padding: 25px 15px;
+}
+
+.logo {
+  padding: 10px;
+  margin-bottom: 35px;
+}
+
+.logo h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.logo span {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+nav a {
+  display: block;
+  padding: 13px 15px;
+  margin-bottom: 6px;
+  color: #e2e8f0;
+  text-decoration: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+nav a:hover,
+nav a.active {
+  background: #2563eb;
+  color: white;
+}
+
+/* Main Content */
+
+.main-content {
+  flex: 1;
+}
+
+/* Topbar */
+
+.topbar {
+  background: white;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.topbar h1 {
+  margin: 0;
+  color: #111827;
+}
+
+.topbar p {
+  margin: 5px 0 0;
+  color: #64748b;
+}
+
+.topbar button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #dc2626;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.topbar button:hover {
+  background: #b91c1c;
+}
+
+/* Welcome */
+
+.welcome-section {
+  padding: 30px;
+}
+
+.welcome-section h2 {
+  margin-bottom: 8px;
+  color: #1e293b;
+}
+
+.welcome-section p {
+  color: #64748b;
+}
+
+/* Cards */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 0 30px 30px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+  margin-top: 0;
+  color: #1e3a8a;
+}
+
+.card p {
+  color: #64748b;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+  .sidebar {
+    width: 200px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .sidebar {
+    display: none;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+}

@@ -1,0 +1,147 @@
+
+<div class="customers-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Customers</h1>
+      <p>Manage audit customers</p>
+    </div>
+
+    <button
+      type="button"
+      class="add-btn"
+      (click)="openAddCustomerForm()">
+      + Add Customer
+    </button>
+  </div>
+
+  <!-- Total Customers -->
+  <p>Total Customers: {{ customers().length }}</p>
+
+  <!-- Customers Table -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Company Name</th>
+          <th>Contact Person</th>
+          <th>Email</th>
+          <th>Phone Number</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (customer of customers(); track customer.id) {
+          <tr>
+            <td>{{ customer.companyName }}</td>
+            <td>{{ customer.contactPerson }}</td>
+            <td>{{ customer.email }}</td>
+            <td>{{ customer.phoneNumber }}</td>
+
+            <td>
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="editCustomer(customer)">
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="deleteCustomer(customer.id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Back to Dashboard -->
+  <div class="back-dashboard">
+    <a routerLink="/dashboard">
+      ← Back to Dashboard
+    </a>
+  </div>
+
+  <!-- Add / Edit Customer Modal -->
+  @if (showForm) {
+    <div class="modal-overlay">
+      <div class="customer-form">
+
+        <!-- Modal Header -->
+        <div class="form-header">
+          <h2>
+            {{ editMode ? 'Edit Customer' : 'Add Customer' }}
+          </h2>
+
+          <button
+            type="button"
+            class="close-btn"
+            (click)="showForm = false">
+            ×
+          </button>
+        </div>
+
+        <!-- Company Name -->
+        <div class="form-group">
+          <label>Company Name</label>
+          <input
+            type="text"
+            placeholder="Enter company name"
+            [(ngModel)]="companyName">
+        </div>
+
+        <!-- Contact Person -->
+        <div class="form-group">
+          <label>Contact Person</label>
+          <input
+            type="text"
+            placeholder="Enter contact person"
+            [(ngModel)]="contactPerson">
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label>Email</label>
+          <input
+            type="email"
+            placeholder="Enter email"
+            [(ngModel)]="email">
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input
+            type="text"
+            placeholder="Enter phone number"
+            [(ngModel)]="phoneNumber">
+        </div>
+
+        <!-- Form Buttons -->
+        <div class="form-actions">
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="showForm = false">
+            Cancel
+          </button>
+
+          <button
+            type="button"
+            class="save-btn"
+            (click)="saveCustomer()">
+            {{ editMode ? 'Update Customer' : 'Save Customer' }}
+          </button>
+        </div>
+
+      </div>
+    </div>
+  }
+
+</div>

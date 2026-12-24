@@ -1,0 +1,280 @@
+<div class="audits-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+
+    <div>
+      <h1>Audits</h1>
+      <p>Manage financial audits</p>
+    </div>
+
+    <button
+      type="button"
+      class="add-btn"
+      (click)="openAddAuditForm()">
+      + Add Audit
+    </button>
+
+  </div>
+
+
+  <!-- Total Audits -->
+  <p>Total Audits: {{ audits().length }}</p>
+
+
+  <!-- Audits Table -->
+  <div class="table-container">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Audit Name</th>
+          <th>Audit Date</th>
+          <th>Status</th>
+          <th>Customer</th>
+          <th>Team</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+
+      <tbody>
+
+        @for (audit of audits(); track audit.id) {
+
+          <tr>
+
+            <td>
+              {{ audit.auditName }}
+            </td>
+
+            <td>
+              {{ audit.auditDate | date:'dd-MM-yyyy' }}
+            </td>
+
+            <td>
+              {{ audit.status }}
+            </td>
+
+            <td>
+              {{ customers().find(c => c.id === audit.customerId)?.companyName || 'Unknown Customer' }}
+            </td>
+
+            <td>
+              {{ teams().find(t => t.id === audit.teamId)?.teamName || 'Unknown Team' }}
+            </td>
+
+            <td>
+
+              <!-- Edit -->
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="editAudit(audit)">
+                Edit
+              </button>
+
+
+              <!-- Delete -->
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="deleteAudit(audit.id)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+  <!-- Back to Dashboard -->
+  <div class="back-dashboard">
+    <a routerLink="/dashboard">
+      ← Back to Dashboard
+    </a>
+  </div>
+
+
+  <!-- Add / Edit Audit Modal -->
+
+  @if (showForm) {
+
+    <div class="modal-overlay">
+
+      <div class="audit-form">
+
+        <!-- Modal Header -->
+
+        <div class="form-header">
+
+          <h2>
+            {{ editMode ? 'Edit Audit' : 'Add Audit' }}
+          </h2>
+
+          <button
+            type="button"
+            class="close-btn"
+            (click)="showForm = false">
+
+            ×
+
+          </button>
+
+        </div>
+
+
+        <!-- Audit Name -->
+
+        <div class="form-group">
+
+          <label>
+            Audit Name
+          </label>
+
+          <input
+            type="text"
+            placeholder="Enter audit name"
+            [(ngModel)]="auditName">
+
+        </div>
+
+
+        <!-- Audit Date -->
+
+        <div class="form-group">
+
+          <label>
+            Audit Date
+          </label>
+
+          <input
+            type="date"
+            [(ngModel)]="auditDate">
+
+        </div>
+
+
+        <!-- Status -->
+
+        <div class="form-group">
+
+          <label>
+            Status
+          </label>
+
+          <select [(ngModel)]="status">
+
+            <option value="Open">
+              Open
+            </option>
+
+            <option value="In Progress">
+              In Progress
+            </option>
+
+            <option value="Completed">
+              Completed
+            </option>
+
+            <option value="Closed">
+              Closed
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- Customer -->
+
+        <div class="form-group">
+
+          <label>
+            Customer
+          </label>
+
+          <select [(ngModel)]="selectedCustomerId">
+
+            <option value="">
+              Select Customer
+            </option>
+
+            @for (customer of customers(); track customer.id) {
+
+              <option [value]="customer.id">
+                {{ customer.companyName }}
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+
+        <!-- Team -->
+
+        <div class="form-group">
+
+          <label>
+            Team
+          </label>
+
+          <select [(ngModel)]="selectedTeamId">
+
+            <option value="">
+              Select Team
+            </option>
+
+            @for (team of teams(); track team.id) {
+
+              <option [value]="team.id">
+                {{ team.teamName }}
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+
+        <!-- Form Buttons -->
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="showForm = false">
+
+            Cancel
+
+          </button>
+
+          <button
+            type="button"
+            class="save-btn"
+            (click)="saveAudit()">
+
+            {{ editMode ? 'Update Audit' : 'Save Audit' }}
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

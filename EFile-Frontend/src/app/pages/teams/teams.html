@@ -1,0 +1,127 @@
+
+<div class="teams-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Teams</h1>
+      <p>Manage audit teams</p>
+    </div>
+
+    <button
+      type="button"
+      class="add-btn"
+      (click)="openAddTeamForm()">
+      + Add Team
+    </button>
+  </div>
+
+  <!-- Total Teams -->
+  <p>Total Teams: {{ teams().length }}</p>
+
+  <!-- Teams Table -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Team Name</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (team of teams(); track team.id) {
+          <tr>
+            <td>{{ team.teamName }}</td>
+            <td>{{ team.description }}</td>
+
+            <td>
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="editTeam(team)">
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="deleteTeam(team.id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Back to Dashboard -->
+  <div class="back-dashboard">
+    <a routerLink="/dashboard">
+      ← Back to Dashboard
+    </a>
+  </div>
+
+  <!-- Add / Edit Team Modal -->
+  @if (showForm) {
+    <div class="modal-overlay">
+      <div class="team-form">
+
+        <!-- Modal Header -->
+        <div class="form-header">
+          <h2>
+            {{ editMode ? 'Edit Team' : 'Add Team' }}
+          </h2>
+
+          <button
+            type="button"
+            class="close-btn"
+            (click)="showForm = false">
+            ×
+          </button>
+        </div>
+
+        <!-- Team Name -->
+        <div class="form-group">
+          <label>Team Name</label>
+
+          <input
+            type="text"
+            placeholder="Enter team name"
+            [(ngModel)]="teamName">
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label>Description</label>
+
+          <textarea
+            placeholder="Enter team description"
+            [(ngModel)]="description">
+          </textarea>
+        </div>
+
+        <!-- Form Buttons -->
+        <div class="form-actions">
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="showForm = false">
+            Cancel
+          </button>
+
+          <button
+            type="button"
+            class="save-btn"
+            (click)="saveTeam()">
+            {{ editMode ? 'Update Team' : 'Save Team' }}
+          </button>
+        </div>
+
+      </div>
+    </div>
+  }
+
+</div>

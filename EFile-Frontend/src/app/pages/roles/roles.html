@@ -1,0 +1,127 @@
+
+<div class="roles-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Roles</h1>
+      <p>Manage system roles</p>
+    </div>
+
+    <button
+      type="button"
+      class="add-btn"
+      (click)="openAddRoleForm()">
+      + Add Role
+    </button>
+  </div>
+
+  <!-- Total Roles -->
+  <p>Total Roles: {{ roles().length }}</p>
+
+  <!-- Roles Table -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Role Name</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (role of roles(); track role.id) {
+          <tr>
+            <td>{{ role.name }}</td>
+            <td>{{ role.description }}</td>
+
+            <td>
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="editRole(role)">
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="deleteRole(role.id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Back to Dashboard -->
+  <div class="back-dashboard">
+    <a routerLink="/dashboard">
+      ← Back to Dashboard
+    </a>
+  </div>
+
+  <!-- Add / Edit Role Modal -->
+  @if (showForm) {
+    <div class="modal-overlay">
+      <div class="role-form">
+
+        <!-- Modal Header -->
+        <div class="form-header">
+          <h2>
+            {{ editMode ? 'Edit Role' : 'Add Role' }}
+          </h2>
+
+          <button
+            type="button"
+            class="close-btn"
+            (click)="showForm = false">
+            ×
+          </button>
+        </div>
+
+        <!-- Role Name -->
+        <div class="form-group">
+          <label>Role Name</label>
+
+          <input
+            type="text"
+            placeholder="Enter role name"
+            [(ngModel)]="roleName">
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label>Description</label>
+
+          <textarea
+            placeholder="Enter role description"
+            [(ngModel)]="description">
+          </textarea>
+        </div>
+
+        <!-- Form Buttons -->
+        <div class="form-actions">
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="showForm = false">
+            Cancel
+          </button>
+
+          <button
+            type="button"
+            class="save-btn"
+            (click)="saveRole()">
+            {{ editMode ? 'Update Role' : 'Save Role' }}
+          </button>
+        </div>
+
+      </div>
+    </div>
+  }
+
+</div>

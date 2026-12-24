@@ -1,0 +1,45 @@
+<div class="login-page">
+
+  <div class="login-card">
+
+    <div class="logo-section">
+      <h1>E-File</h1>
+      <p>Financial Audit System</p>
+    </div>
+
+    <h2>Login</h2>
+    <p class="welcome-text">Welcome back! Please login to continue.</p>
+
+    <form (ngSubmit)="login()">
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Enter your email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          required
+        />
+      </div>
+
+      <button type="submit">Login</button>
+
+    </form>
+
+  </div>
+
+</div>

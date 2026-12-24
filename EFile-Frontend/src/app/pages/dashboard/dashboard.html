@@ -1,0 +1,182 @@
+<div class="dashboard">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <h2>E-File</h2>
+      <span>Financial Audit System</span>
+    </div>
+
+    <nav>
+
+      <!-- Dashboard -->
+      <a class="active">
+        Dashboard
+      </a>
+
+
+      <!-- Admin Only -->
+      @if (userRole === 'Admin') {
+
+        <a (click)="goToUsers()">
+          Users
+        </a>
+
+        <a (click)="goToRoles()">
+          Roles
+        </a>
+
+        <a (click)="goToTeams()">
+          Teams
+        </a>
+
+      }
+
+
+      <!-- Admin + Auditor -->
+      <a (click)="goToCustomers()">
+        Customers
+      </a>
+
+      <a (click)="goToAudits()">
+        Audits
+      </a>
+
+    </nav>
+
+  </aside>
+
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Topbar -->
+    <header class="topbar">
+
+      <div>
+
+        <h1>
+          Dashboard
+        </h1>
+
+        <p>
+          Financial Audit System
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        (click)="logout()">
+
+        Logout
+
+      </button>
+
+    </header>
+
+
+    <!-- Welcome -->
+    <section class="welcome-section">
+
+      <h2>
+        Welcome to E-File 👋
+      </h2>
+
+      <p>
+        Manage users, customers and financial audits from one place.
+      </p>
+
+    </section>
+
+
+    <!-- Dashboard Cards -->
+    <section class="cards">
+
+
+      <!-- Users Card - Admin Only -->
+      @if (userRole === 'Admin') {
+
+        <div class="card">
+
+          <h3>
+            Users
+          </h3>
+
+          <p>
+            {{ totalUsers() }}
+          </p>
+
+          <span>
+            Total system users
+          </span>
+
+        </div>
+
+      }
+
+
+      <!-- Customers -->
+      <div class="card">
+
+        <h3>
+          Customers
+        </h3>
+
+        <p>
+          {{ totalCustomers() }}
+        </p>
+
+        <span>
+          Total customers
+        </span>
+
+      </div>
+
+
+      <!-- Audits -->
+      <div class="card">
+
+        <h3>
+          Audits
+        </h3>
+
+        <p>
+          {{ totalAudits() }}
+        </p>
+
+        <span>
+          Total financial audits
+        </span>
+
+      </div>
+
+
+      <!-- Teams Card - Admin Only -->
+      @if (userRole === 'Admin') {
+
+        <div class="card">
+
+          <h3>
+            Teams
+          </h3>
+
+          <p>
+            {{ totalTeams() }}
+          </p>
+
+          <span>
+            Total audit teams
+          </span>
+
+        </div>
+
+      }
+
+    </section>
+
+  </main>
+
+</div>
